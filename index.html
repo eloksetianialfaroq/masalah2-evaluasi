@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Guru</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .content {
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        .image-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .button-container {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            justify-content: center;
+        }
+        img {
+            width: 500px;
+            height: 500px;
+            margin-right: 20px;
+
+        }
+        button {
+            background: linear-gradient(45deg, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        button:hover {
+            background: linear-gradient(45deg, #45a049, #4CAF50);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            filter: brightness(1.1);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: rgba(255, 255, 255, 0.9);
+            margin: 15% auto;
+            padding: 20px;
+            border: 2px solid #ff69b4;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+        }
+     
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+        .bubble {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            font-size: 16px;
+            line-height: 1.4;
+            max-width: 700px;
+            text-align: center;
+            position: relative;
+            margin-left: 100px;
+        }
+        .bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid rgba(255, 255, 255, 0.9);
+        }
+        @media (max-width: 768px) {
+            .content {
+                text-align: center;
+            
+            }
+            .container {
+                padding: 20px;
+                max-width: 90%;
+                
+            }
+            .image-container {
+                flex-direction: column;
+                align-items: center;
+                top: 100px;
+            }
+            img {
+                width: 400px;
+                height: 400px;
+                margin-left: -100px;
+                margin-bottom: 20px;
+            }
+            h3{
+                padding-top: 20px;
+                text-align: center;
+            }
+            button {
+                font-size: 14px;
+                padding: 8px 16px;
+
+            }
+            .modal-content {
+                width: 90%;
+                max-width: none;
+                margin: 20% auto;
+                padding: 15px;
+            }
+            .bubble{
+                margin-left: 20px;
+                
+            }
+          
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h3 class="text-3xl font-bold text-blue-600 mb-4 drop-shadow-lg">Mengevaluasi Hasil Penyelesaian</h3>
+        <div class="image-container">
+            <img src="guru.png" alt="Gambar Guru">
+            <div class="button-container">
+                <button id="backButton">Back</button>
+                <button id="nextButton">Next</button>
+            </div>
+        </div>
+    </div>
+    <div id="speechBubble1" class="bubble hidden" style="position: absolute; top: 40%; left: 65%; transform: translate(-50%, -50%);">
+        1. Pastikan kamu telah menuliskan informasi dari permasalahan dengan benar!
+    </div>
+    <div id="speechBubble2" class="bubble hidden" style="position: absolute; top: 40%; left: 65%; transform: translate(-50%, -50%);">
+        2. Pastikan kamu menggunakan perbandingan segitiga istimewa untuk menentukan jarak lintasan!
+    </div>
+    <div id="speechBubble3" class="bubble hidden" style="position: absolute; top: 40%; left: 65%; transform: translate(-50%, -50%);">
+        3. Pastikan kamu menggunakan rumus jarak tempuh untuk menyelesaikan permasalahan!
+    </div>
+    <div id="speechBubble4" class="bubble hidden" style="position: absolute; top: 40%; left: 65%; transform: translate(-50%, -50%);">
+        4. Pastikan kamu telah menuliskan satuan ukuran dengan benar!
+    </div>
+    <script>
+        var speechBubble1 = document.getElementById("speechBubble1");
+        var speechBubble2 = document.getElementById("speechBubble2");
+        var nextButton = document.getElementById("nextButton");
+        var backButton = document.getElementById("backButton");
+        var currentBubble = 0;
+
+        nextButton.onclick = function() {
+            if (currentBubble === 0) {
+                speechBubble1.classList.remove("hidden");
+                currentBubble = 1;
+            } else if (currentBubble === 1) {
+                speechBubble1.classList.add("hidden");
+                speechBubble2.classList.remove("hidden");
+                currentBubble = 2;
+            }
+            else if (currentBubble === 2) {
+                speechBubble2.classList.add("hidden");
+                speechBubble3.classList.remove("hidden");
+                currentBubble = 3;
+            }
+            else if (currentBubble === 3) {
+                speechBubble3.classList.add("hidden");
+                speechBubble4.classList.remove("hidden");
+                currentBubble = 4;
+            }
+        }
+
+        backButton.onclick = function() {
+            if (currentBubble === 1) {
+                speechBubble1.classList.add("hidden");
+                currentBubble = 0;
+            } else if (currentBubble === 2) {
+                speechBubble2.classList.add("hidden");
+                speechBubble1.classList.remove("hidden");
+                currentBubble = 1;
+            }
+            else if (currentBubble === 3) {
+                speechBubble3.classList.add("hidden");
+                speechBubble2.classList.remove("hidden");
+                currentBubble = 2;
+            }
+            else if (currentBubble === 4) {
+                speechBubble4.classList.add("hidden");
+                speechBubble3.classList.remove("hidden");
+                currentBubble = 3;
+            }
+           
+        }
+    </script>
+</body>
+</html>
